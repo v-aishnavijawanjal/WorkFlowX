@@ -1,0 +1,85 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Leave Requests | WorkFlowX{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Leave Request Management</h2>
+    <p>Submit and manage employee leave requests.</p>
+
+    <div class="card p-4 mb-4">
+        <h4>Apply for Leave</h4>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Employee Name</label>
+            <select name="employee_name" class="form-select mb-3" required>
+                <option value="">Select Employee</option>
+                {% for employee in employees %}
+                <option value="{{ employee.name }}">{{ employee.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Leave Type</label>
+            <select name="leave_type" class="form-select mb-3" required>
+                <option value="">Select Leave Type</option>
+                <option value="Sick Leave">Sick Leave</option>
+                <option value="Casual Leave">Casual Leave</option>
+                <option value="Emergency Leave">Emergency Leave</option>
+            </select>
+
+            <label>Start Date</label>
+            <input type="date" name="start_date" class="form-control mb-3" required>
+
+            <label>End Date</label>
+            <input type="date" name="end_date" class="form-control mb-3" required>
+
+            <label>Reason</label>
+            <textarea name="reason" class="form-control mb-3"
+                      placeholder="Enter leave reason" required></textarea>
+
+            <button type="submit" class="btn btn-primary">
+                Submit Leave Request
+            </button>
+        </form>
+    </div>
+
+    <div class="card p-4">
+        <h4>All Leave Requests</h4>
+
+        <table class="table table-bordered table-hover mt-3">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Leave Type</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for leave in leaves %}
+                <tr>
+                    <td>{{ leave.employee_name }}</td>
+                    <td>{{ leave.leave_type }}</td>
+                    <td>{{ leave.start_date }}</td>
+                    <td>{{ leave.end_date }}</td>
+                    <td>{{ leave.reason }}</td>
+                    <td>{{ leave.status }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">No leave requests found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

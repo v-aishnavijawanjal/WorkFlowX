@@ -1,0 +1,75 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Reports | WorkFlowX{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Reports & Analytics</h2>
+            <p>Overview of your organization activities.</p>
+        </div>
+
+        <a href="{% url 'home' %}" class="btn btn-outline-primary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4">
+                <h6>Total Employees</h6>
+                <h2>{{ total_employees }}</h2>
+                <small>Registered team members</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4">
+                <h6>Total Projects</h6>
+                <h2>{{ total_projects }}</h2>
+                <small>All recorded projects</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4">
+                <h6>Total Tasks</h6>
+                <h2>{{ total_tasks }}</h2>
+                <small>All assigned tasks</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4">
+                <h6>Attendance Records</h6>
+                <h2>{{ total_attendance }}</h2>
+                <small>Total attendance entries</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4">
+                <h6>Completed Tasks</h6>
+                <h2>{{ completed_tasks }}</h2>
+                <small>Tasks marked Completed</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4">
+                <h6>Pending Tasks</h6>
+                <h2>{{ pending_tasks }}</h2>
+                <small>Tasks marked Pending</small>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

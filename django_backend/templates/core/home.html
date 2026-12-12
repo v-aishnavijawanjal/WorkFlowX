@@ -1,0 +1,363 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Dashboard | WorkFlowX{% endblock %}
+
+{% block content %}
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="bi bi-kanban-fill"></i>
+            <div>
+                <h4>{{ company_name }}</h4>
+                <small>Project & Workforce Management</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{% url 'home' %}" class="menu-item active">
+                <i class="bi bi-grid"></i> Dashboard
+            </a>
+
+            <a href="{% url 'employees' %}" class="menu-item">
+                <i class="bi bi-people"></i> Employees
+            </a>
+
+            <a href="{% url 'projects' %}" class="menu-item">
+                <i class="bi bi-folder"></i> Projects
+            </a>
+
+            <a href="{% url 'tasks' %}" class="menu-item">
+                <i class="bi bi-check2-square"></i> Tasks
+            </a>
+
+            <a href="{% url 'attendance' %}" class="menu-item">
+                <i class="bi bi-calendar-check"></i> Attendance
+            </a>
+
+            <a href="{% url 'leave_requests' %}" class="menu-item">
+                <i class="bi bi-calendar-event"></i> Leave Requests
+            </a>
+
+            <a href="{% url 'notifications' %}" class="menu-item">
+                <i class="bi bi-bell"></i> Notifications
+            </a>
+
+            <a href="{% url 'reports' %}" class="menu-item">
+                <i class="bi bi-bar-chart"></i> Reports
+            </a>
+
+            <a href="{% url 'settings' %}" class="menu-item">
+                <i class="bi bi-gear"></i> Settings
+            </a>
+
+        </nav>
+
+        <!-- ADMIN INFO -->
+        <div class="sidebar-bottom">
+
+            <div class="admin-info">
+
+                <div class="admin-avatar">
+                    {{ admin_name|first|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ admin_name }}</strong>
+                    <small>{{ admin_email }}</small>
+                </div>
+
+            </div>
+
+            <a href="#" class="menu-item logout">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            
+<form class="search-box"
+      method="GET"
+      action="{% url 'dashboard_search' %}">
+
+    <i class="bi bi-search"></i>
+
+    <input type="text"
+           name="q"
+           id="dashboardSearch"
+           placeholder="Search projects, tasks or employees..."
+           required>
+
+    
+
+</form>
+
+
+            <div class="topbar-right">
+
+                <a href="{% url 'notifications' %}"
+                   class="notification-button">
+                    <i class="bi bi-bell"></i>
+                    <span>3</span>
+                </a>
+
+                <a href="{% url 'settings' %}"
+                   class="profile">
+
+                    <div class="profile-avatar">
+                        {{ admin_name|first|upper }}
+                    </div>
+
+                    <strong>{{ admin_name }}</strong>
+                    <i class="bi bi-chevron-down"></i>
+
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back, {{ admin_name }}! Here's what's happening today.</p>
+                </div>
+
+                <div class="date-display">
+                    <i class="bi bi-calendar3"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="stats-grid">
+
+                <a href="{% url 'employees' %}" class="stat-card blue">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Employees</p>
+                        <h3>{{ total_employees }}</h3>
+                        <small>Team members</small>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'projects' %}" class="stat-card green">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-folder-fill"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Projects</p>
+                        <h3>{{ total_projects }}</h3>
+                        <small>{{ active_projects }} Active projects</small>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'tasks' %}" class="stat-card purple">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Tasks</p>
+                        <h3>{{ total_tasks }}</h3>
+                        <small>All assigned tasks</small>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'tasks' %}" class="stat-card orange">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-clock-fill"></i>
+                    </div>
+
+                    <div>
+                        <p>Pending Tasks</p>
+                        <h3>{{ pending_tasks }}</h3>
+                        <small>Need attention</small>
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- CHARTS AND DEADLINES -->
+            <div class="middle-grid">
+
+                <div class="panel">
+                    <h5>Project Progress</h5>
+
+                    <div class="chart-container">
+    <canvas
+        id="projectChart"
+        data-completed="{{ completed_projects }}"
+        data-progress="{{ in_progress_projects }}"
+        data-pending="{{ pending_projects }}">
+    </canvas>
+</div>
+                </div>
+
+
+                
+<div class="panel">
+    <h5>Team Performance</h5>
+
+    <div class="chart-container">
+        <canvas id="teamChart"></canvas>
+    </div>
+
+    {{ team_chart_data|json_script:"team-chart-data" }}
+</div>
+
+
+         
+<div class="panel">
+
+    <div class="panel-heading">
+        <h5>Upcoming Deadlines</h5>
+        <a href="{% url 'tasks' %}">View All</a>
+    </div>
+
+    {% if upcoming_deadlines %}
+
+        {% for task in upcoming_deadlines %}
+        <div class="deadline-item">
+
+            <div>
+                <strong>{{ task.title }}</strong>
+                <small>Due: {{ task.due_date }}</small>
+            </div>
+
+            <span class="priority-{{ task.priority|lower }}">
+                {{ task.priority }}
+            </span>
+
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <p>No upcoming deadlines.</p>
+    {% endif %}
+
+    {% if overdue_tasks %}
+        <hr>
+        <h6>Overdue Tasks</h6>
+
+        {% for task in overdue_tasks %}
+        <div class="deadline-item">
+
+            <div>
+                <strong>{{ task.title }}</strong>
+                <small>Overdue: {{ task.due_date }}</small>
+            </div>
+
+            <span class="text-danger">Overdue</span>
+
+        </div>
+        {% endfor %}
+
+    {% endif %}
+
+</div>
+
+
+            </div>
+
+
+            <!-- BOTTOM SECTION -->
+            <div class="bottom-grid">
+
+              
+<div class="panel">
+
+    <div class="panel-heading">
+        <h5>My Tasks</h5>
+        <a href="{% url 'tasks' %}">View All</a>
+    </div>
+
+    {% if my_tasks %}
+
+        {% for task in my_tasks %}
+        <div class="deadline-item">
+
+            <div>
+                <strong>{{ task.title }}</strong>
+                <small>
+                    Assigned to: {{ task.assigned_to }}
+                </small>
+            </div>
+
+            <span>{{ task.status }}</span>
+
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <p>No pending or in-progress tasks.</p>
+    {% endif %}
+
+</div>
+
+
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h5>Recent Activity</h5>
+                        <a href="{% url 'reports' %}">View All</a>
+                    </div>
+
+                    <p>Check your latest project and task reports.</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer>
+                © 2026 {{ company_name }}. All rights reserved.
+                <span>Powered by Django + Flask + MongoDB</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

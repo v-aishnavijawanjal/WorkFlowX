@@ -1,0 +1,88 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Settings | WorkFlowX{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2>Settings</h2>
+        <p>Manage your company and administrator details.</p>
+    </div>
+
+    {% if saved %}
+    <div class="alert alert-success">
+        Settings saved successfully!
+    </div>
+    {% endif %}
+
+    <div class="card shadow-sm p-4">
+
+        <h4 class="mb-4">General Settings</h4>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Company Name</label>
+                <input
+                    type="text"
+                    name="company_name"
+                    class="form-control"
+                    value="{{ settings.company_name|default:'WorkFlowX' }}"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Admin Email</label>
+                <input
+                    type="email"
+                    name="admin_email"
+                    class="form-control"
+                    value="{{ settings.admin_email|default:'admin@workflowx.com' }}"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Time Zone</label>
+                <select name="timezone" class="form-select">
+                    <option value="Asia/Kolkata"
+                        {% if settings.timezone == "Asia/Kolkata" or not settings.timezone %}
+                        selected
+                        {% endif %}>
+                        Asia/Kolkata (India)
+                    </option>
+
+                    <option value="UTC"
+                        {% if settings.timezone == "UTC" %}
+                        selected
+                        {% endif %}>
+                        UTC
+                    </option>
+
+                    <option value="America/New_York"
+                        {% if settings.timezone == "America/New_York" %}
+                        selected
+                        {% endif %}>
+                        America/New_York
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Settings
+            </button>
+
+            <a href="{% url 'home' %}" class="btn btn-secondary">
+                Back
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

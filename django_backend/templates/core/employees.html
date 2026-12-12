@@ -1,0 +1,81 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Employees | WorkFlowX{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <h2>Employee Management</h2>
+    <p>Add and manage your employees.</p>
+
+    <div class="card p-4 mb-4">
+        <h5>Add New Employee</h5>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>Employee Name</label>
+                <input type="text" name="name"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Department</label>
+                <input type="text" name="department"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Designation</label>
+                <input type="text" name="designation"
+                       class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Add Employee
+            </button>
+        </form>
+    </div>
+
+    <div class="card p-4">
+        <h5>Employee List</h5>
+
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for employee in employees %}
+                    <tr>
+                        <td>{{ employee.name }}</td>
+                        <td>{{ employee.email }}</td>
+                        <td>{{ employee.department }}</td>
+                        <td>{{ employee.designation }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No employees added yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

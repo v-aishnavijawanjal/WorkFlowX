@@ -1,0 +1,76 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Search Results | WorkFlowX{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid p-4">
+
+    <h2>Search Results</h2>
+
+    <p>
+        Results for: <strong>{{ query }}</strong>
+    </p>
+
+    <form method="GET" action="{% url 'dashboard_search' %}">
+        <input type="text"
+               name="q"
+               value="{{ query }}"
+               placeholder="Search employees, projects or tasks..."
+               class="form-control mb-3">
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+    </form>
+
+    <hr>
+
+    <h4>Employees ({{ employees|length }})</h4>
+
+    {% for employee in employees %}
+        <div class="card p-3 mb-2">
+            <strong>{{ employee.name }}</strong>
+            <p>{{ employee.email }}</p>
+            <small>{{ employee.department }}</small>
+        </div>
+    {% empty %}
+        <p>No matching employees found.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h4>Projects ({{ projects|length }})</h4>
+
+    {% for project in projects %}
+        <div class="card p-3 mb-2">
+            <strong>{{ project.name|default:project.title }}</strong>
+            <p>{{ project.description }}</p>
+            <small>{{ project.status }}</small>
+        </div>
+    {% empty %}
+        <p>No matching projects found.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h4>Tasks ({{ tasks|length }})</h4>
+
+    {% for task in tasks %}
+        <div class="card p-3 mb-2">
+            <strong>{{ task.title }}</strong>
+            <p>{{ task.description }}</p>
+            <small>{{ task.status }}</small>
+        </div>
+    {% empty %}
+        <p>No matching tasks found.</p>
+    {% endfor %}
+
+    <a href="{% url 'home' %}" class="btn btn-secondary mt-3">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}
